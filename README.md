@@ -4,11 +4,11 @@
 
 ## System Components
 
-| Component | Model | Role in the System |
-| :--- | :--- | :--- |
-| **Ultrasonic distance sensor** | HC-SR04 | Measures the distance to an approaching obstacle |
-| **Active buzzer module** | SFM-27 | Raises an audible collision alarm when the obstacle is too close |
-| **Pushbutton** | B3F-1020 | Allows the operator to silence the audible alarm |
+| Component | Role in the System |
+| :--- | :--- |
+| **Ultrasonic distance sensor** | Measures the distance to an approaching obstacle |
+| **Active buzzer module** | Raises an audible collision alarm when the obstacle is too close |
+| **Pushbutton** | Allows the operator to silence the audible alarm |
 
 ## Instructions for You
 
@@ -17,7 +17,9 @@ You are asked to implement the *ProximityCollisionAlarm* system and its `main.py
 ### Rules for Everyone
 
 - You **CAN** collaborate with the members of your assigned team, but you **CANNOT** interact with other teams.
-- You **CAN** use Large Language Models (LLMs) and online documentation/resources to support your design, wiring, and implementation.
+- You **MUST** use **only** the `RPi.GPIO` library (and the provided `mock/GPIO.py` when running on your PC) to interact with all sensors and actuators. External sensor or actuator wrapper libraries are **NOT** allowed.
+- You **CAN** use **Microsoft 365 Copilot** (<https://m365.cloud.microsoft/login>, log in with your UNISA account) as your **ONLY** Large Language Model (LLM), and a web browser using **exclusively DuckDuckGo** (<https://duckduckgo.com>) with **all AI features disabled** as your **ONLY** search engine.
+- You **CANNOT** use any other AI tools, chatbots, LLMs, or other search engines (e.g., Google, Bing).
 - You **CANNOT** change the signatures of the provided methods, move the provided methods to other classes, or change the names of the provided classes.
 - The *ProximityCollisionAlarm* requirements are divided into **5 FUNCTIONAL BLOCKS**, which serve as a to-do list. Address them **one at a time, following the order in which they are provided.**
 - Each time you complete a **Functional Block**, **COMMIT** your changes.
@@ -44,7 +46,7 @@ proximity_collision_alarm/
 
 **What to implement:**
 
-- Measure the distance (in centimeters) to the nearest obstacle using the HC-SR04 ultrasonic sensor.
+- Measure the distance (in centimeters) to the nearest obstacle using the ultrasonic distance sensor.
 - Return the measured distance as a `float` rounded to `2` decimal places.
 - The valid measurement range is `[2.0, 400.0]` cm (inclusive).
 - If the measurement times out or the computed distance is outside `[2.0, 400.0]` cm, raise a `ProximityCollisionAlarmError`.
@@ -94,7 +96,7 @@ proximity_collision_alarm/
 - Read the state of the silence pushbutton.
 - If the pushbutton is **pressed**, turn the alarm buzzer **OFF** by calling `self.set_buzzer(False)`.
 - If the pushbutton is **not pressed**, do nothing and leave the alarm buzzer and `self.alarm_on` unchanged.
-- Ensure `cleanup(self) -> None` cleanly turns off the buzzer and releases all GPIO resources.
+- Ensure `cleanup(self) -> None` turns off the buzzer and releases all GPIO resources.
 
 > **Reminder:** Once you complete Functional Block #4, **COMMIT** your changes before moving on to Functional Block #5.
 
