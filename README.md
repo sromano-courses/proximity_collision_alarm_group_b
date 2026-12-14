@@ -47,12 +47,14 @@ proximity_collision_alarm/
 
 **What to implement:**
 
-- Ensure the `ProximityCollisionAlarm` constructor sets the GPIO numbering to physical BOARD mode and configures the ultrasonic sensor trigger pin as an output (initialized low) and echo pin as an input.
+- Ensure the `ProximityCollisionAlarm` constructor sets the GPIO numbering to physical BOARD mode and configures the ultrasonic sensor trigger pin as an output (initialized low) and the echo pin as an input.
 - Measure the distance (in centimeters) to the nearest obstacle using the ultrasonic distance sensor.
 - Return the measured distance as a `float` rounded to `2` decimal places.
 - The valid measurement range is `[2.0, 400.0]` cm (inclusive).
 - If the measurement times out or the computed distance is outside `[2.0, 400.0]` cm, raise a `ProximityCollisionAlarmError`.
 - Ensure the method `ProximityCollisionAlarm.cleanup(self) -> None` releases all GPIO resources.
+
+> **Note:** A voltage divider is needed on the ultrasonic distance sensor's echo pin, because it outputs 5V while the Raspberry Pi GPIO pins accept at most 3.3V.
 
 > **Reminder:** Once you complete Functional Block #1, **COMMIT** your changes before moving on to Functional Block #2.
 
@@ -64,11 +66,11 @@ proximity_collision_alarm/
 
 **What to implement:**
 
-- Ensure the `ProximityCollisionAlarm` constructor configures the buzzer pin as an output initialized to OFF (`GPIO.LOW`) and initializes the instance field `ProximityCollisionAlarm.alarm_on` to `False`.
-- Validate that `state` is strictly a boolean (`isinstance(state, bool)`). If invalid, raise a `ProximityCollisionAlarmError`.
-- Turn the active buzzer ON (`True`) or OFF (`False`).
-- Update the instance field `ProximityCollisionAlarm.alarm_on` to `state`.
-- Update the method `ProximityCollisionAlarm.cleanup(self) -> None` to turn off the alarm buzzer before releasing all GPIO resources.
+- Ensure the `ProximityCollisionAlarm` constructor sets up the buzzer so that the system starts silent, with the instance field `ProximityCollisionAlarm.alarm_on` set to `False`.
+- Turn the alarm buzzer on when `state` is `True` and off when `state` is `False`.
+- Keep the instance field `ProximityCollisionAlarm.alarm_on` in sync with the buzzer state.
+- If `state` is not a boolean, raise a `ProximityCollisionAlarmError` without touching the buzzer.
+- Ensure the method `ProximityCollisionAlarm.cleanup(self) -> None` silences the buzzer before releasing all GPIO resources.
 
 > **Reminder:** Once you complete Functional Block #2, **COMMIT** your changes before moving on to Functional Block #3.
 
@@ -81,8 +83,8 @@ proximity_collision_alarm/
 **What to implement:**
 
 - Retrieve the obstacle distance by using the method `ProximityCollisionAlarm.get_distance` (see Functional Block #1).
-- If the method `ProximityCollisionAlarm.get_distance` raises a `ProximityCollisionAlarmError`, do **NOT** catch it: let it propagate to the caller, leaving the buzzer and the instance field `ProximityCollisionAlarm.alarm_on` unchanged.
-- If `distance < 20.0` cm, turn the alarm buzzer **ON** by using the method `ProximityCollisionAlarm.set_buzzer` with `True` (see Functional Block #2).
+- If the method `ProximityCollisionAlarm.get_distance` raises a `ProximityCollisionAlarmError` (for example, on a timeout or when an obstacle is closer than 2.0 cm, which the sensor cannot measure), do **NOT** catch it: let it propagate to the caller, leaving the buzzer and the instance field `ProximityCollisionAlarm.alarm_on` unchanged.
+- If `distance < 20.0` cm, turn the alarm buzzer **ON** by using the method `ProximityCollisionAlarm.set_buzzer` (see Functional Block #2).
 - Otherwise (`distance >= 20.0` cm), turn the alarm buzzer **OFF** by using the method `ProximityCollisionAlarm.set_buzzer` with `False`.
 
 > **Reminder:** Once you complete Functional Block #3, **COMMIT** your changes before moving on to Functional Block #4.
@@ -95,10 +97,10 @@ proximity_collision_alarm/
 
 **What to implement:**
 
-- Ensure the `ProximityCollisionAlarm` constructor configures the pushbutton pin as an input with the internal pull-down resistor.
+- Ensure the `ProximityCollisionAlarm` constructor configures the silence pushbutton pin as an input with the internal pull-down resistor.
 - Read the state of the silence pushbutton.
-- If the pushbutton is **pressed** (`GPIO.HIGH`), turn the alarm buzzer **OFF** by using the method `ProximityCollisionAlarm.set_buzzer` with `False` (see Functional Block #2).
-- If the pushbutton is **not pressed** (`GPIO.LOW`), do nothing: leave the alarm buzzer and the instance field `ProximityCollisionAlarm.alarm_on` unchanged.
+- If the pushbutton is **pressed**, turn the alarm buzzer **OFF** by using the method `ProximityCollisionAlarm.set_buzzer` (see Functional Block #2).
+- If the pushbutton is **not pressed**, do nothing: leave the alarm buzzer and the instance field `ProximityCollisionAlarm.alarm_on` unchanged.
 
 > **Reminder:** Once you complete Functional Block #4, **COMMIT** your changes before moving on to Functional Block #5.
 
